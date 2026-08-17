@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven-3.9.16'
+    }
+
+    stages {
+
+        stage('Git checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Siddhu-56/secondmaven.git'
+            }
+        }
+
+        stage('tester') {
+            steps {
+                bat 'mvn clean install'
+            }
+        }
+
+        stage('Jenkins') {
+            steps {
+                bat 'java -cp target\\classes com.example.App'
+            }
+        }
+    }
+}
